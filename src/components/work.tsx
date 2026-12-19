@@ -1,11 +1,12 @@
 import { useState } from "react";
 
-import {
-  categories,
-  projects,
-  type Category,
-} from "@/lib/site";
+import { categories, projects, type Category } from "@/lib/site";
 import { ProjectCard } from "@/components/project-card";
+
+const priorities: Record<string, number> = { "iit-madras": 0, phfi: 1 };
+const orderedProjects = [...projects].sort(
+  (a, b) => (priorities[a.slug] ?? 2) - (priorities[b.slug] ?? 2),
+);
 
 type Filter = "All" | Category;
 
@@ -22,52 +23,36 @@ export function Work() {
 
   const visibleProjects =
     activeFilter === "All"
-      ? projects
-      : projects.filter(
-          (project) => project.category === activeFilter,
-        );
+      ? orderedProjects
+      : orderedProjects.filter((project) => project.category === activeFilter);
 
   return (
-    <section
-      id="work"
-      aria-labelledby="work-heading"
-      className="relative z-20"
-    >
-      <div className="shell py-7 sm:py-9">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-          <div className="min-w-0">
-            <p className="kicker">01 / Selected work</p>
-
-            <h2
-              id="work-heading"
-              className="mt-3 font-display text-3xl leading-none tracking-[-0.04em] text-fg sm:text-4xl"
-            >
-              Building evidence, not claims.
-            </h2>
-
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
-              A selection of work across climate, risk, finance, research,
-              and business operations. Different problems, one approach:
-              understand the system, test the evidence, and turn analysis
-              into action.
-            </p>
-          </div>
-
-          <nav
-            aria-label="Filter work by category"
-            className="relative z-30 shrink-0 pointer-events-auto"
+    <section id="work" aria-labelledby="work-heading" className="relative z-20">
+      <div className="shell work-toolbar">
+        <div className="min-w-0">
+          <h2
+            id="work-heading"
+            className="font-display text-3xl leading-none tracking-[-0.04em] text-fg sm:text-4xl"
           >
-            <div className="flex flex-nowrap items-center gap-5 whitespace-nowrap">
-              {categories.map((category) => {
-                const active = activeFilter === category;
+            Selected work
+          </h2>
+        </div>
 
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setActiveFilter(category)}
-                    aria-pressed={active}
-                    className={`
+        <nav
+          aria-label="Filter work by category"
+          className="relative z-30 shrink-0 pointer-events-auto"
+        >
+          <div className="work-filters flex flex-wrap items-center">
+            {categories.map((category) => {
+              const active = activeFilter === category;
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveFilter(category)}
+                  aria-pressed={active}
+                  className={`
                       pointer-events-auto
                       cursor-pointer
                       border-b
@@ -82,26 +67,20 @@ export function Work() {
                           : "border-transparent text-muted hover:text-fg"
                       }
                     `}
-                  >
-                    {labels[category]}
-                  </button>
-                );
-              })}
-            </div>
-          </nav>
-        </div>
+                >
+                  {labels[category]}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
       </div>
 
       <div className="border-b border-border">
         {visibleProjects.map((project, index) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            index={index}
-            featured={index === 0}
-          />
+          <ProjectCard key={project.slug} project={project} index={index} featured={index === 0} />
         ))}
       </div>
     </section>
   );
-} 
+}

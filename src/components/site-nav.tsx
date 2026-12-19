@@ -41,9 +41,7 @@ export function SiteNav() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-200",
-        scrolled
-          ? "border-border bg-bg/95 backdrop-blur-md"
-          : "border-transparent bg-bg",
+        scrolled ? "border-border bg-bg/95 backdrop-blur-md" : "border-transparent bg-bg",
       )}
     >
       <a
@@ -52,10 +50,10 @@ export function SiteNav() {
       >
         Skip to work
       </a>
-      <div className="shell flex h-14 items-center justify-between gap-4 sm:h-16">
+      <div className="shell flex h-14 items-center justify-between gap-2 sm:h-16 sm:gap-4">
         <a
           href="#top"
-          className="font-display text-lg tracking-tight text-fg"
+          className="shrink-0 whitespace-nowrap font-display text-base tracking-tight text-fg sm:text-lg"
           onClick={(event) => {
             event.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -73,7 +71,7 @@ export function SiteNav() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative flex min-h-11 items-center px-2.5 text-sm transition-colors duration-150 sm:px-3",
+                  "relative flex min-h-11 items-center px-1.5 text-xs sm:text-sm transition-colors duration-150 sm:px-3",
                   isActive ? "text-fg" : "text-fg/70 hover:text-fg",
                 )}
               >

@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
   return (
-    <div className="min-h-screen bg-bg text-fg">
+    <div className="portfolio-page min-h-screen bg-bg text-fg">
       <SiteNav />
       <main>
         <Hero />

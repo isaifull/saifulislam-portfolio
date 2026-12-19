@@ -10,11 +10,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: APP_NAME },
+      { title: APP_NAME + " | Sustainability strategist" },
       {
         name: "description",
         content:
-          "Saiful Islam is a sustainability strategist and internal auditor. Selected work in audit, research, writing, and climate-tech.",
+          "Saiful Islam is a sustainability strategist. Selected work in healthcare decarbonization, nature-related risk, and financial analysis.",
       },
       { name: "theme-color", content: "#0b0f0d" },
     ],

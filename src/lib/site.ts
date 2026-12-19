@@ -1,7 +1,7 @@
 
 export const site = {
   name: "Saiful Islam",
-  role: "Climate & Nature Risk Analysis",
+  role: "Sustainability strategist",
   location: "India",
   email: "alpsaiful17@gmail.com",
   year: "2026",
@@ -57,7 +57,7 @@ export const projects: Project[] = [
     year: "2026",
     client: "Bharat Financial Inclusion Limited",
     summary:
-      "Conducting risk-based branch audits across lending and operational processes, reviewing documentation, transactions, controls, compliance, and corrective actions.",
+      "Review branch records, lending transactions, and controls. Document gaps and follow up on corrective actions with branch teams.",
     image: "/images/bfil.jpg",
     alt: "BFIL project visual",
   },
@@ -69,7 +69,7 @@ export const projects: Project[] = [
   year: "2025–26",
   client: "School of Sustainability",
   summary:
-    "Researched nature-positive business models, ecosystem-service dependencies, nature-related business risks, policy developments, and biodiversity-finance mechanisms. Mapped public, private, and blended-finance pathways for Indian enterprises.",
+    "Researched how Indian businesses depend on ecosystems and what risks follow when those services decline. Mapped public, private, and blended-finance options to respond.",
   image: "/images/iitm.jpg",
   alt: "Nature-positive business research visual",
   href: "/files/White%20paper.pdf",
@@ -83,7 +83,7 @@ export const projects: Project[] = [
   year: "2025",
   client: "Public Health Foundation of India",
   summary:
-    "Developed a GHG inventory for a 2,000-bed healthcare facility and assessed decarbonization options, including solar and waste interventions. Supported a roadmap targeting 20–25% emissions reduction, with financial feasibility and payback analysis.",
+    "Built an emissions inventory for a 2,000-bed healthcare facility and compared options such as solar power and waste interventions. Assessed costs and payback for a roadmap that targeted a 20–25% cut in emissions.",
   image: "/images/PHFI.avif",
   alt: "Healthcare decarbonization project visual",
   href: "/files/Dashboard_FY2024.html",
@@ -97,7 +97,7 @@ export const projects: Project[] = [
     year: "2024–2026",
     client: "Entrepreneurship Development Cell · IIFM Bhopal",
     summary:
-      "Worked across budgeting, financial coordination, startup programming, fundraising, and event operations for entrepreneurship initiatives at IIFM Bhopal.",
+      "Helped manage budgets, fundraising, and event operations for entrepreneurship programmes at IIFM Bhopal.",
     image: "/images/edc.jpg",
     alt: "Entrepreneurship Development Cell rocket graphic",
   },
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     year: "2026",
     client: "Independent",
     summary:
-      "An independent research practice exploring climate-tech and agri-tech through sector research, business-model analysis, and investment questions. The linked workbook is a separate three-statement and DCF modelling exercise included as supporting analytical work.",
+      "Independent research into business models and investment questions in climate-tech and agri-tech. The downloadable workbook is a separate financial-modelling exercise.",
     image: "/images/climate.jpg",
     alt: "Climate Desk research visual",
     href: "/files/financial-model.xlsx",

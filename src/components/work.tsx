@@ -29,14 +29,9 @@ export function Work() {
   return (
     <section id="work" aria-labelledby="work-heading" className="relative z-20">
       <div className="shell work-toolbar">
-        <div className="min-w-0">
-          <h2
-            id="work-heading"
-            className="font-display text-3xl leading-none tracking-[-0.04em] text-fg sm:text-4xl"
-          >
-            Selected work
-          </h2>
-        </div>
+        <h2 id="work-heading" className="sr-only">
+          Selected work
+        </h2>
 
         <nav
           aria-label="Filter work by category"
